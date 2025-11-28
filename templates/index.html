@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Twitter Sentiment Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding-top: 50px;
+            font-family: Arial, sans-serif;
+        }
+        .twitter-logo {
+            width: 120px;
+            margin-bottom: 30px;
+        }
+        .entity-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #444;
+        }
+        .entity-card {
+            background-color: #111;
+            border-radius: 10px;
+            padding: 10px;
+            color: #fff;
+            border: 1px solid #333;
+        }
+        .footer-glow {
+            background-color: #111;
+            width: 100%;
+        }
+
+        .glow-text {
+            color: #fff;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-shadow: 
+                0 0 5px #ffffff,
+                0 0 10px #00aaff,
+                0 0 20px #00aaff,
+                0 0 40px #00aaff;
+            animation: glowAnimation 2s infinite alternate;
+        }
+
+        @keyframes glowAnimation {
+            from {
+                text-shadow: 
+                    0 0 5px #ffffff,
+                    0 0 10px #00aaff,
+                    0 0 20px #00aaff,
+                    0 0 40px #00aaff;
+            }
+            to {
+                text-shadow: 
+                    0 0 10px #ffffff,
+                    0 0 20px #00ccff,
+                    0 0 30px #00ccff,
+                    0 0 60px #00ccff;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <img class="twitter-logo" 
+         src=".\static\images\twitter.png" 
+         alt="Twitter">
+
+    <h1 class="mb-4">Twitter Entity Sentiment Analysis</h1>
+
+    <a href="/predict_page" class="btn btn-primary btn-lg mb-5">Start Prediction</a>
+
+    <h3 class="text-warning mb-4">This model is train based on the following 32 entities. so you can perform sentiment analysis for the following 32 entities</h3>
+
+    <div class="container">
+        <div class="row g-4">
+            
+            <!-- 1 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Amazon.jpg" class="entity-img">
+                    <p class="mt-2">Amazon</p>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\ApexLegends.jpg" class="entity-img">
+                    <p class="mt-2">ApexLegends</p>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\AssassinsCreed.jpg" class="entity-img">
+                    <p class="mt-2">AssassinsCreed</p>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Battlefield.jpg" class="entity-img">
+                    <p class="mt-2">Battlefield</p>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Borderlands.jpg" class="entity-img">
+                    <p class="mt-2">Borderlands</p>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\CallOfDuty.jpg" class="entity-img">
+                    <p class="mt-2">CallOfDuty</p>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\CallOfDutyBlackopsColdWar.jpg" class="entity-img">
+                    <p class="mt-2">CallOfDutyBlackopsColdWar</p>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\CS-GO.jpg" class="entity-img">
+                    <p class="mt-2">CS-GO</p>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Cyberpunk2077.jpg" class="entity-img">
+                    <p class="mt-2">Cyberpunk2077</p>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Dota2.jpg" class="entity-img">
+                    <p class="mt-2">Dota2</p>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Facebook.jpg" class="entity-img">
+                    <p class="mt-2">Facebook</p>
+                </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\FIFA.jpg" class="entity-img">
+                    <p class="mt-2">FIFA</p>
+                </div>
+            </div>
+
+            <!-- 13 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Fortnite.jpg" class="entity-img">
+                    <p class="mt-2">Fortnite</p>
+                </div>
+            </div>
+
+            <!-- 14 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Google.jpg" class="entity-img">
+                    <p class="mt-2">Google</p>
+                </div>
+            </div>
+
+            <!-- 15 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\GrandTheftAuto(GTA).jpg" class="entity-img">
+                    <p class="mt-2">GrandTheftAuto(GTA)</p>
+                </div>
+            </div>
+
+            <!-- 16 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Hearthstone.jpg" class="entity-img">
+                    <p class="mt-2">Hearthstone</p>
+                </div>
+            </div>
+
+            <!-- 17 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\HomeDepot.jpg" class="entity-img">
+                    <p class="mt-2">HomeDepot</p>
+                </div>
+            </div>
+
+            <!-- 18 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\johnson&johnson.jpg" class="entity-img">
+                    <p class="mt-2">johnson&johnson</p>
+                </div>
+            </div>
+
+            <!-- 19 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\LeagueOfLegends.jpg" class="entity-img">
+                    <p class="mt-2">LeagueOfLegends</p>
+                </div>
+            </div>
+
+            <!-- 20 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\MaddenNFL.jpg" class="entity-img">
+                    <p class="mt-2">MaddenNFL</p>
+                </div>
+            </div>
+
+            <!-- 21 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Microsoft.jpg" class="entity-img">
+                    <p class="mt-2">Microsoft</p>
+                </div>
+            </div>
+
+            <!-- 22 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\NBA2K.jpg" class="entity-img">
+                    <p class="mt-2">NBA2K</p>
+                </div>
+            </div>
+
+            <!-- 23 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Nvidia.jpg" class="entity-img">
+                    <p class="mt-2">Nvidia</p>
+                </div>
+            </div>
+
+            <!-- 24 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Overwatch.jpg" class="entity-img">
+                    <p class="mt-2">Overwatch</p>
+                </div>
+            </div>
+
+            <!-- 25 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\PlayerUnknownsBattlegrounds(PUBG).jpg" class="entity-img">
+                    <p class="mt-2">PlayerUnknownsBattlegrounds(PUBG)</p>
+                </div>
+            </div>
+
+            <!-- 26 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\PlayStation5(PS5).jpg" class="entity-img">
+                    <p class="mt-2">PlayStation5(PS5)</p>
+                </div>
+            </div>
+
+            <!-- 27 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\RedDeadRedemption(RDR).jpg" class="entity-img">
+                    <p class="mt-2">RedDeadRedemption(RDR)</p>
+                </div>
+            </div>
+
+            <!-- 28 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\TomClancysGhostRecon.jpg" class="entity-img">
+                    <p class="mt-2">TomClancysGhostRecon</p>
+                </div>
+            </div>
+
+            <!-- 29 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\TomClancysRainbowSix.jpg" class="entity-img">
+                    <p class="mt-2">TomClancysRainbowSix</p>
+                </div>
+            </div>
+
+            <!-- 30 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Verizon.jpg" class="entity-img">
+                    <p class="mt-2">Verizon</p>
+                </div>
+            </div>
+
+            <!-- 31 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\WorldOfCraft.jpg" class="entity-img">
+                    <p class="mt-2">WorldOfCraft</p>
+                </div>
+            </div>
+
+            <!-- 32 -->
+            <div class="col-6 col-md-3">
+                <div class="entity-card">
+                    <img src="\static\entities\Xbox(Xseries).jpg" class="entity-img">
+                    <p class="mt-2">Xbox(Xseries)</p>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <footer class="footer-glow text-center py-4 mt-5">
+        <p class="glow-text">Created by: <strong>"Jahanvi Bagthaliya"</strong></p>
+    </footer>
+
+
+</body>
+</html>
+
+
+
+
+
+

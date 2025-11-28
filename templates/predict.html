@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Predict Sentiment</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #000; 
+            color: white;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .card {
+            background-color: #111; 
+            border: 1px solid #333;
+        }
+
+        .form-label {
+            color: #00aaff; 
+            font-weight: bold;
+        }
+
+        .emoji {
+            font-size: 70px;
+            margin-top: 20px;
+        }
+
+        h2, h3 {
+            color: #00aaff;
+        }
+
+        .footer-glow {
+            background-color: #111;
+            width: 100%;
+        }
+
+        .glow-text {
+            color: #fff;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-shadow: 
+                0 0 5px #ffffff,
+                0 0 10px #00aaff,
+                0 0 20px #00aaff,
+                0 0 40px #00aaff;
+            animation: glowAnimation 2s infinite alternate;
+        }
+
+        @keyframes glowAnimation {
+            from {
+                text-shadow: 
+                    0 0 5px #ffffff,
+                    0 0 10px #00aaff,
+                    0 0 20px #00aaff,
+                    0 0 40px #00aaff;
+            }
+            to {
+                text-shadow: 
+                    0 0 10px #ffffff,
+                    0 0 20px #00ccff,
+                    0 0 30px #00ccff,
+                    0 0 60px #00ccff;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 class="mb-4 text-center">Enter Entity & Tweet</h2>
+
+    <form method="POST" action="/predict" class="card p-4 shadow-lg">
+
+        <div class="mb-3">
+            <label class="form-label">Entity</label>
+            <input name="entity" class="form-control bg-dark text-white" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tweet</label>
+            <textarea name="tweet" rows="3" class="form-control bg-dark text-white" required></textarea>
+        </div>
+
+        <button class="btn btn-primary w-100">Predict</button>
+    </form>
+
+    {% if sentiment %}
+    <div class="mt-4 p-4 text-center card shadow-lg" style="background-color: #111; border: 1px solid #333;">
+
+        <h3>Sentiment: <strong>{{ sentiment }}</strong></h3>
+
+        {% if sentiment == "Positive" %}
+            <h2 style="font-size: 80px;">😊</h2>
+
+        {% elif sentiment == "Negative" %}
+            <h2 style="font-size: 80px;">😡</h2>
+
+        {% elif sentiment == "Neutral" %}
+            <h2 style="font-size: 80px;">😐</h2>
+
+        {% elif sentiment == "Irrelevant" %}
+            <h2 style="font-size: 80px;">❓</h2>
+
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<footer class="footer-glow text-center py-4 mt-5">
+    <p class="glow-text">Created by: <strong>"Jahanvi Bagthaliya"</strong></p>
+</footer>
+
+
+</body>
+</html>
+
+
+
+
